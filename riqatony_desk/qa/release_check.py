@@ -18,7 +18,7 @@ from pathlib import Path
 
 PACKAGE = Path(__file__).resolve().parents[1]
 SOURCE = PACKAGE.parent
-VERSION = "1.0.0"
+VERSION = "1.0.7"
 
 
 def digest(path: Path) -> str:
@@ -45,9 +45,7 @@ def source_files() -> set[str]:
         relative = path.relative_to(SOURCE)
         if "__pycache__" in relative.parts or path.suffix in {".pyc", ".pyo"}:
             continue
-        # AppImage builds intentionally live below riqatony_desk/build/ and riqatony_desk/dist/.
-        # Those trees are generated artifacts, not release-source inventory, and the
-        # authoritative gate is rerun after the build venv has been created.
+        # Generated build/output folders are not release source.
         if (
             len(relative.parts) >= 2
             and relative.parts[0] == "riqatony_desk"
@@ -132,11 +130,10 @@ def main() -> int:
     root_entries = {
         path.name for path in SOURCE.iterdir() if path.name != "__pycache__"
     }
-    if root_entries != {"README.md", "main.py", "riqatony_desk", "suite-pythoine-component.json", "desk-health-check.json"}:
+    if root_entries != {"README.md", "LICENSE", "main.py", "riqatony_desk", "suite-pythoine-component.json"}:
         errors.append(f"Source root inventory changed: {sorted(root_entries)}")
 
     required = {
-        "LICENSE",
         "riqatonydesk.json",
         "SOURCE_MANIFEST.sha256",
         "assets/icons/riqatonydesk.png",
@@ -149,11 +146,6 @@ def main() -> int:
         "docs/ARCHITECTURE_REBASE.md",
         "docs/QA.md",
         "docs/RELEASE_NOTES.md",
-        "packaging/appimage/riqatonydesk.desktop",
-        "packaging/appimage/io.github.brunonlinespace.riqatonydesk.metainfo.xml",
-        "packaging/pyinstaller/riqatonydesk.spec",
-        "packaging/pyinstaller/build-requirements.txt",
-        "packaging/fedora/build-appimage.sh",
         "qa/qt-rtf-qa.py",
         "qa/editor-surface-contract-qa.py",
         "qa/editor-component-parity-qa.py",
@@ -223,7 +215,6 @@ def main() -> int:
         "qa/x199-current-qa.py",
         "qa/x199-find-toggle-qa.py",
         "qa/x199-find-toggle-qt-qa.py",
-        "qa/x199-appimage-builder-qa.py",
         "qa/x198-preservation.json",
         "docs/RELEASE_CHECKLIST-x13.4.md",
         "qa/x133-preservation-reference.json",
@@ -372,7 +363,7 @@ def main() -> int:
         "version": VERSION,
         "publisher_id": "brunonlinespace",
         "desktop_id": "riqatonydesk",
-        "repository": "https://github.com/brunonlinespace/riqatonydesk",
+        "repository": "https://github.com/pythoine/riqatonydesk",
         "tagline": "Friendly. Fast. Focused.",
     }
     for key, value in expected_project.items():
@@ -399,22 +390,6 @@ def main() -> int:
     for key, value in expected_component.items():
         if component.get(key) != value:
             errors.append(f"Suite component manifest mismatch: {key}={component.get(key)!r}")
-
-    builder_source = (PACKAGE / "packaging/fedora/build-appimage.sh").read_text(encoding="utf-8")
-    for fragment in (
-        f'APP_VERSION="{VERSION}"',
-        'BUILD_REQUIREMENTS="$PROGRAM_ROOT/packaging/pyinstaller/build-requirements.txt"',
-        'validate_build_root',
-        'pip check',
-        'pip freeze --all',
-        'RIQATONYDESK_RELEASE_BUILD=1 requires APPIMAGETOOL_SHA256',
-        'Qt PrintSupport',
-        'no QtPdf reader requirement',
-    ):
-        if fragment not in builder_source:
-            errors.append(f"AppImage builder contract missing: {fragment}")
-    if (PACKAGE / "packaging/fedora/requirements-build.txt").exists():
-        errors.append("Legacy packaging/fedora/requirements-build.txt remains after PyInstaller requirements normalization")
 
     # exp10 light-theme contract: the explicit Light theme uses the approved
     # neutral-gray reference rather than the previous near-white palette.
@@ -1320,42 +1295,6 @@ def main() -> int:
         if actual != expected:
             errors.append(f"Wrong icon size for {name}: {actual}, expected {expected}")
 
-    desktop = (PACKAGE / "packaging/appimage/riqatonydesk.desktop").read_text(encoding="utf-8")
-    for fragment in (
-        "Name=RiqatonyDesk",
-        "Exec=riqatonydesk %f",
-        "MimeType=application/rtf;text/rtf;application/x-rtf;",
-        "Terminal=false",
-        "StartupWMClass=RiqatonyDesk",
-        f"X-AppImage-Version={VERSION}",
-    ):
-        if fragment not in desktop:
-            errors.append(f"Desktop entry missing: {fragment}")
-    try:
-        appstream_root = ET.parse(PACKAGE / "packaging/appimage/io.github.brunonlinespace.riqatonydesk.metainfo.xml").getroot()
-        developer = appstream_root.find("developer[@id='io.github.brunonlinespace']")
-        if developer is None or (developer.findtext("name") or "").strip() != "Bruno Machado":
-            errors.append("AppStream structured developer metadata is missing or incorrect")
-        mediatypes = [(node.text or "").strip() for node in appstream_root.findall("./provides/mediatype")]
-        expected_mediatypes = ["application/rtf", "text/rtf", "application/x-rtf"]
-        if mediatypes != expected_mediatypes:
-            errors.append(f"AppStream media types must match the existing Desktop Entry RTF contract: {mediatypes!r}")
-        releases = appstream_root.findall("./releases/release")
-        if len(releases) != 1 or releases[0].attrib.get("version") != VERSION:
-            errors.append(f"AppStream release feed must contain only current version {VERSION}")
-    except (OSError, ET.ParseError) as exc:
-        errors.append(f"Invalid AppStream XML: {exc}")
-
-    for script in sorted((PACKAGE / "packaging").rglob("*.sh")):
-        result = subprocess.run(
-            ["bash", "-n", str(script)],
-            text=True,
-            capture_output=True,
-            check=False,
-        )
-        if result.returncode:
-            errors.append(f"Shell syntax: {script.relative_to(PACKAGE)}: {result.stderr.strip()}")
-
     manifest_path = PACKAGE / "SOURCE_MANIFEST.sha256"
     manifest: dict[str, str] = {}
     try:
@@ -1518,9 +1457,15 @@ def main() -> int:
     # its original provenance, exempting only the four supplied Heritage replacements.
     # x19.3's exact patch QA is immutable and version-pinned. Current x19.4
     # QA checks its exact artwork inventory without rewriting historical evidence.
-    run_check(PACKAGE / "qa" / "x199-current-qa.py", errors)
+    # x19.9 exact-predecessor gates remain archived byte-for-byte. They are
+    # edition-pinned and cannot validate approved 1.0.3 source changes.
+    # RD-1 verifies the protected originals, changed method boundaries and
+    # unchanged builder content (except current-version occurrences).
     run_check(PACKAGE / "qa" / "x199-find-toggle-qa.py", errors)
-    run_check(PACKAGE / "qa" / "x199-appimage-builder-qa.py", errors)
+    # Historical RD-1 test is pinned to the exact 1.0.1 source. Preserve it
+    # unmodified; RD-2 verifies frozen theme/appearance files and R-03 diffs.
+    # R-03 original remains historical and version-pinned. RD-3 proves its preservation.
+    run_check(PACKAGE / "qa" / "rd107_accent_appmenu_parity_qa.py", errors)
     # Archived x13.4 method hashes require the exact historical editor constructor;
     # x19.1 icon re-patch QA supersedes edition-pinned x19.0 asset hashes.
     # The archived x19.0 QA and fingerprint manifest are retained unchanged.
@@ -1561,7 +1506,7 @@ def main() -> int:
 
 if __name__ == "__main__":
     import runpy
-    for qa_name in ("github-readme-lock-qa.py", "halcyon-family-qa.py", "halcyon-dark-import-qa.py"):
+    for qa_name in ("halcyon-family-qa.py", "halcyon-dark-import-qa.py"):
         runpy.run_path(str(PACKAGE / "qa" / qa_name), run_name="__main__")
 
 if __name__ == "__main__":

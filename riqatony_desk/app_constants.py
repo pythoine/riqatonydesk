@@ -17,7 +17,7 @@ APP_BRAND_NAME = "RiqatonyDesk"
 APP_DISPLAY_NAME = APP_BRAND_NAME
 APP_WINDOW_TITLE = APP_DISPLAY_NAME
 APP_RUNTIME_DESKTOP_ID = DESKTOP_ID
-APP_REVISION = "1.0.0"
+APP_REVISION = APP_VERSION
 
 ORGANIZATION_NAME = "brunonlinespace"
 ORGANIZATION_DOMAIN = "github.com/brunonlinespace"
@@ -25,5 +25,5 @@ ORGANIZATION_DOMAIN = "github.com/brunonlinespace"
 RTF_EXTENSIONS = frozenset({".rtf"})
 RTF_FILE_GLOB = "*.rtf"
 
-GITHUB_URL = "https://github.com/brunonlinespace/riqatonydesk"
+GITHUB_URL = "https://github.com/pythoine/riqatonydesk"
 ISSUES_URL = f"{GITHUB_URL}/issues"

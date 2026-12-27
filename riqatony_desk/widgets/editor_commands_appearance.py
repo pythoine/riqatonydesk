@@ -97,6 +97,9 @@ class EditorCommandsAppearanceMixin:
             selected=self.effective_appimage_theme()
             if selected in ("light","dark"):
                 return selected
+            if selected == "system":
+                from riqatony_desk.widgets.theme import effective_scheme
+                return effective_scheme(selected)
         try:
             application=QApplication.instance()
             palette=application.palette() if application is not None else self.palette()
@@ -424,6 +427,10 @@ class EditorCommandsAppearanceMixin:
             palette.setColor(QPalette.ColorRole.Button,QColor("#292D31"))
             palette.setColor(QPalette.ColorRole.ButtonText,QColor("#F1F3F4"))
             palette.setColor(QPalette.ColorRole.Highlight,QColor("#B24A3B"))
+            try:
+                palette.setColor(QPalette.ColorRole.Accent,QColor("#B24A3B"))
+            except AttributeError:
+                pass
             palette.setColor(QPalette.ColorRole.HighlightedText,QColor("#FFFFFF"))
             palette.setColor(QPalette.ColorRole.PlaceholderText,QColor("#8E969E"))
         else:
@@ -444,6 +451,10 @@ class EditorCommandsAppearanceMixin:
             palette.setColor(QPalette.ColorRole.Dark,QColor("#767676"))
             palette.setColor(QPalette.ColorRole.Shadow,QColor("#545454"))
             palette.setColor(QPalette.ColorRole.Highlight,QColor("#B24A3B"))
+            try:
+                palette.setColor(QPalette.ColorRole.Accent,QColor("#B24A3B"))
+            except AttributeError:
+                pass
             palette.setColor(QPalette.ColorRole.HighlightedText,QColor("#FFFFFF"))
             palette.setColor(QPalette.ColorRole.PlaceholderText,QColor("#767676"))
         return palette
@@ -557,7 +568,7 @@ class EditorCommandsAppearanceMixin:
             action.blockSignals(True); action.setChecked(selected==icon_set); action.blockSignals(False)
         self.refresh_portable_icons()
         self.save_preferences()
-        family_label={"new":"Harmony","classic":"Humility","original":"Heritage"}[icon_set]
+        family_label={"new":"Harmony","classic":"Humility","original":"Heritage","aero":"Halcyon"}[icon_set]
         self._show_status_message(f"Riqa icons: {family_label}.",4000)
 
     def toggle_appimage_dark_mode(self, checked):

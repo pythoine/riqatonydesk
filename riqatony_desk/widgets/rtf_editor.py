@@ -96,7 +96,7 @@ RIBBON_ICON_SIZE = 32
 RIBBON_FONT_FAMILY_WIDTH = RIBBON_BUTTON_SIZE * 2
 
 IMAGE_EXTENSIONS = {".bmp", ".gif", ".jpeg", ".jpg", ".png", ".tif", ".tiff", ".webp"}
-GITHUB_URL = "https://github.com/brunonlinespace/riqatonydesk"
+GITHUB_URL = "https://github.com/pythoine/riqatonydesk"
 ISSUES_URL = GITHUB_URL + "/issues"
 
 

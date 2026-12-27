@@ -37,7 +37,7 @@
 - exp9-r4 renames **Show File Header** to **File Header** and assigns **Ctrl+Alt+Shift+F** to toggle it; the shortcut is removed from the shell Font action to avoid ambiguity.
 - exp9-r2 removes the expensive live word counter, reorders editor status to Insert/Overwrite | percentage | Chars | flexible message, and normalizes runtime/desktop identity to `riqatonydesk`.
 - Document format: `.rtf` only
-- Repository: https://github.com/brunonlinespace/riqatonydesk
+- Repository: https://github.com/pythoine/riqatonydesk
 - License: GPL-3.0-or-later
 - Accent: Rico brick `#B24A3B`
 

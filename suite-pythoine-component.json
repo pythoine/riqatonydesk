@@ -8,9 +8,9 @@
     "main.py"
   ],
   "icon": "riqatony_desk/assets/icons/riqatonydesk.png",
-  "version": "1.0.0",
+  "version": "1.0.7",
   "publisher": "brunonlinespace",
-  "repository": "https://github.com/brunonlinespace/riqatonydesk",
+  "repository": "https://github.com/pythoine/riqatonydesk",
   "desktop_id": "riqatonydesk",
   "tagline": "Friendly. Fast. Focused.",
   "publisher_id": "brunonlinespace",

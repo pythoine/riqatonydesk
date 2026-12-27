@@ -4,7 +4,7 @@
 # Pythoine can verify an extracted portable source without importing PyQt6.
 APP_NAME = "RiqatonyDesk"
 APP_ID = "riqatonydesk"
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.0.7"
 PUBLISHER_ID = "brunonlinespace"
 DESKTOP_ID = "riqatonydesk"
 

@@ -70,6 +70,6 @@ focus. The exp9-r1 gate additionally verifies the stable editor-status geometry 
 - Verify the stages read `Saving your preferences…`, `Stopping the workspace scanner…`, and `Closing RiqatonyDesk…`.
 - Force/observe a scanner-stop failure and verify the main application is restored and closing is cancelled.
 - Run `python riqatony_desk/qa/shutdown_check.py`.
-- Verify host browser, file manager, print, and PDF routes in the AppImage.
+- Verify host browser, file manager, print, and PDF routes in the installed or source-run application.
 
 - `qa/exp7-r2-about-links-qa.py` verifies explicit Light link roles and palette-before-RichText ordering for both About implementations.

@@ -64,6 +64,7 @@ from riqatony_desk.widgets.workspace.navigation import NavigationWidget
 from riqatony_desk.widgets.dialogs.projects_dialog import ProjectsDialog
 from riqatony_desk.widgets.dialogs.shortcuts_dialog import ShortcutsDialog
 from riqatony_desk.widgets.theme import apply_theme, effective_scheme
+from riqatony_desk.widgets.appearance_theme_guard import AppearanceThemeGuard
 from riqatony_desk.widgets.shell_ribbon import ShellRibbon
 from riqatony_desk.widgets.window_parts.document_tabs import DocumentTabsMixin
 from riqatony_desk.widgets.window_parts.navigation_history import NavigationHistoryMixin
@@ -219,6 +220,7 @@ class MainWindow(DocumentTabsMixin, NavigationHistoryMixin, LayoutControlsMixin,
         app = QApplication.instance()
         if app is not None:
             app.installEventFilter(self)
+        self._appearance_theme_guard = AppearanceThemeGuard(self)
 
     def _command(
         self,
@@ -234,6 +236,8 @@ class MainWindow(DocumentTabsMixin, NavigationHistoryMixin, LayoutControlsMixin,
         if shortcut:
             sequence = shortcut if isinstance(shortcut, QKeySequence) else QKeySequence(shortcut)
             action.setShortcut(sequence)
+            # Keep the existing shortcut active with the local AppMenu hidden.
+            self.addAction(action)
         clean = text.replace("&", "").replace("…", "").strip()
         rendered = action.shortcut().toString(QKeySequence.SequenceFormat.NativeText).strip()
         action.setToolTip(f"{clean} — {rendered}" if rendered else clean)
@@ -304,7 +308,7 @@ class MainWindow(DocumentTabsMixin, NavigationHistoryMixin, LayoutControlsMixin,
         self.sidebar_action = self._command(
             "Show Sidebar", self._toggle_sidebar, "F9", checkable=True
         )
-        self.sidebar_action.setChecked(True)
+        self.sidebar_action.setChecked(self.config.get("show_sidebar", True) is True)
         sidebar_position = str(self.config.get("sidebar_position", "left"))
         if sidebar_position not in {"left", "right"}:
             sidebar_position = "left"
@@ -523,7 +527,8 @@ class MainWindow(DocumentTabsMixin, NavigationHistoryMixin, LayoutControlsMixin,
         # this one authoritative Plus application menu.
         bar.setNativeMenuBar(True)
         self._build_static_menus(bar)
-        bar.show()
+        # Match Pad Ribbon: keep the native menu live, hide only its local bar.
+        bar.setVisible(False)
         self._refresh_action_icons()
 
     def _editor_action(self, name: str):
@@ -1457,9 +1462,21 @@ class MainWindow(DocumentTabsMixin, NavigationHistoryMixin, LayoutControlsMixin,
         # Changing System/Dark/Light updates the application palette and icon
         # scheme only; the persisted Dark Editor choice is left untouched.
         self.config.set("app_theme", theme, save=True)
+        self._reapply_live_theme()
+        guard = getattr(self, "_appearance_theme_guard", None)
+        if guard is not None:
+            guard.note_applied()
+        label = "System" if theme == "system" else theme.title()
+        self.show_status(f"Theme: {label}.")
+
+    def _reapply_live_theme(self) -> None:
+        """Refresh existing shell/editor surfaces; never change document state."""
+        theme = str(self.config.get("app_theme", "light"))
         apply_theme(QApplication.instance(), theme)
         for value, action in self.theme_actions.items():
+            action.blockSignals(True)
             action.setChecked(value == theme)
+            action.blockSignals(False)
         self._refresh_action_icons()
         if hasattr(self, "shell_ribbon"):
             self.shell_ribbon.refresh_theme()
@@ -1470,8 +1487,9 @@ class MainWindow(DocumentTabsMixin, NavigationHistoryMixin, LayoutControlsMixin,
             if isinstance(state.editor_page, EditorPage):
                 state.editor_page.set_editor_app_theme(theme)
                 state.editor_page.apply_theme()
-        label = "System" if theme == "system" else theme.title()
-        self.show_status(f"Theme: {label}.")
+        self.menuBar().update()
+        self.statusBar().update()
+        self.update()
 
     def _set_icon_set(self, icon_set: str) -> None:
         if icon_set not in {"original", "classic", "new", "aero"}:
@@ -1662,18 +1680,28 @@ class MainWindow(DocumentTabsMixin, NavigationHistoryMixin, LayoutControlsMixin,
         sizes = self.config.get_int_list(
             "splitter_sizes", [260, 1090], length=2
         )
-        self._restored_sidebar_width = sizes[0] or 260
+        self._restored_sidebar_width = max(205, sizes[0] or 260)
         self._set_sidebar_position(
             str(self.config.get("sidebar_position", "left")), persist=False
         )
+        # Positioning can occur before QSplitter has a usable width. Restore
+        # the persisted logical width before the delayed geometry pass.
+        self._restored_sidebar_width = max(205, sizes[0] or 260)
+        self._set_sidebar_visible(self.config.get("show_sidebar", True) is True)
         QTimer.singleShot(0, self._restore_splitter_geometry)
         if bool(self.config.get("window_maximized", False)):
             self.showMaximized()
 
     def _restore_splitter_geometry(self) -> None:
+        # A hidden navigation child must stay hidden across delayed layout.
+        if self._collapsed_mode_restore is not None or self.config.get("show_sidebar", True) is not True:
+            return
         self._set_splitter_sidebar_width(
             int(getattr(self, "_restored_sidebar_width", 260))
         )
+
+    def _defer_sidebar_geometry(self) -> None:
+        QTimer.singleShot(0, self._restore_splitter_geometry)
 
     def _refresh_workspace(self, _checked=False) -> None:
         self._repair_navigation_after_scan = True
@@ -1830,15 +1858,17 @@ class MainWindow(DocumentTabsMixin, NavigationHistoryMixin, LayoutControlsMixin,
         stage("Saving your preferences…")
         config_started = time.perf_counter()
         self._save_active_project_state(save=True)
-        splitter_sizes = (
-            list(
-                self._collapsed_mode_restore.get(
-                    "splitter_sizes", self._logical_splitter_sizes()
-                )
-            )
-            if self._collapsed_mode_restore is not None
-            else self._logical_splitter_sizes()
-        )
+        # The hidden QSplitter child may report zero; save the last positive
+        # logical width, including when closing from Focused Mode.
+        if self._collapsed_mode_restore is None:
+            self._remember_sidebar_width()
+        splitter_sizes = self._logical_splitter_sizes()
+        sidebar_width = max(205, int(getattr(self, "_restored_sidebar_width", 260)))
+        if self._collapsed_mode_restore is not None:
+            snapshot = self._collapsed_mode_restore.get("splitter_sizes", ())
+            if snapshot and int(snapshot[0]) > 0:
+                sidebar_width = max(205, int(snapshot[0]))
+        splitter_sizes = [sidebar_width, max(1, int(splitter_sizes[1]))]
         self.config.update(
             {
                 "window_width": self.width(),
@@ -1897,7 +1927,6 @@ class MainWindow(DocumentTabsMixin, NavigationHistoryMixin, LayoutControlsMixin,
             # Shutdown was cancelled: restore the normal, usable Dashboard.
             self.editor_manager.dashboard.set_loading(False)
             self.centralWidget().show()
-            self.menuBar().show()
             self.statusBar().show()
             self.show_status("Could not cancel the workspace scan yet.")
             event.ignore()
@@ -1907,6 +1936,9 @@ class MainWindow(DocumentTabsMixin, NavigationHistoryMixin, LayoutControlsMixin,
         self._write_shutdown_timing(timings)
 
         stage("Closing RiqatonyDesk…")
+        guard = getattr(self, "_appearance_theme_guard", None)
+        if guard is not None:
+            guard.shutdown()
         event.accept()
         QApplication.processEvents()
 

@@ -369,7 +369,7 @@ class EditorPage(QWidget):
 
     def set_editor_icon_set(self, icon_set: str) -> None:
         icon_set = str(icon_set).strip().lower()
-        if icon_set not in {"original", "classic", "new"}:
+        if icon_set not in {"original", "classic", "new", "aero"}:
             return
         self._surface.appimage_icon_set = icon_set
         self._surface.appimage_icon_set_override = None
@@ -789,7 +789,7 @@ class EditorPage(QWidget):
         if theme in {"system", "dark", "light"}:
             self._surface.appimage_theme = theme
         icon_set = str(self.config.get("editor_icon_set", "new"))
-        if icon_set in {"original", "classic", "new"}:
+        if icon_set in {"original", "classic", "new", "aero"}:
             self._surface.appimage_icon_set = icon_set
         self._surface.apply_preferences()
         self.set_status_visible(self._status_visible)

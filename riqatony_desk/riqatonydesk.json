@@ -1,9 +1,9 @@
 {
   "name": "RiqatonyDesk",
   "id": "riqatonydesk",
-  "version": "1.0.0",
+  "version": "1.0.7",
   "publisher_id": "brunonlinespace",
   "desktop_id": "riqatonydesk",
-  "repository": "https://github.com/brunonlinespace/riqatonydesk",
+  "repository": "https://github.com/pythoine/riqatonydesk",
   "tagline": "Friendly. Fast. Focused."
 }

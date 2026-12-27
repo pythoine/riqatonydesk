@@ -46,8 +46,8 @@ class AboutDialog(QDialog):
         self.desktop_launcher = desktop_launcher
         self.setWindowTitle(f"About — {APP_BRAND_NAME}")
         self.setModal(False)
-        self.setMinimumSize(700, 470)
-        self.resize(700, 470)
+        self.setMinimumSize(760, 500)
+        self.resize(760, 500)
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(24, 22, 24, 18)
@@ -82,7 +82,7 @@ class AboutDialog(QDialog):
         layout.addWidget(tagline)
 
         description = QLabel(
-            "A workspace-scale Rich Text Format editor powered by Ricopad's "
+            "A workspace-scale Rich Text Format editor powered by RiqatonyPad's "
             "standards-based RTF engine and Ribbon.",
             self,
         )
@@ -111,9 +111,8 @@ class AboutDialog(QDialog):
             "<a href='https://github.com/59de44955ebd/PyWordpad'>PyWordpad</a> "
             "and Microsoft WordPad-inspired document features.<br>"
             f"<b>Configuration:</b> {preferences_path}<br><br>"
-            "Copyright © 2026 Bruno Machado<br>"
-            "[<a href='https://github.com/brunonlinespace/'>"
-            "https://github.com/brunonlinespace/</a>]<br>"
+            "Copyright © 2026 Bruno Machado (<a href='https://github.com/brunonlinespace/'>"
+            "brunonlinespace</a>)<br>"
             "Licensed under the GNU General Public License v3 or later."
         )
         details.linkActivated.connect(self._open_link)

@@ -1,100 +1,84 @@
 {\rtf1\ansi\ansicpg1252\deff0{\fonttbl{\f0 Segoe UI;}{\f1 Consolas;}}\viewkind4\uc1
-\fs34\b RiqatonyDesk\b0\fs22\par\par
-\par
-RiqatonyDesk 1.0.0-x11.2 is a Ribbon-based RTF editor with workspace navigation,\par
-Open documents now survive external delete or rename-away through a shared live-path safety monitor; missing backing files remain protected until preserved, explicitly recreated, or explicitly closed.\par
-folder dashboards, background discovery, and conservative file handling. It\par
-stores ordinary .rtf files and does not introduce a private document format.\par
-\par
-\fs27\b Highlights\b0\fs22\par
-\par
-\li360\fi-180\bullet\tab Registered workspaces with a recursive sidebar and fast switching\par\li0\fi0
-\li360\fi-180\bullet\tab Dynamic Workspace(s) quick selector; inactive roots are never scanned\par\li0\fi0
-\li360\fi-180\bullet\tab Workspace and folder dashboards in List or Grid view\par\li0\fi0
-\li360\fi-180\bullet\tab Exactly two card actions: Open and View Only\par\li0\fi0
-\li360\fi-180\bullet\tab One rich-text Ribbon with File, Home, Insert, View, and Help tabs\par\li0\fi0
-\li360\fi-180\bullet\tab Full-width Ribbon above the sidebar and document/dashboard surface\par\li0\fi0
-\li360\fi-180\bullet\tab Riqa Icons Heritage, Humility, and Harmony, each with light and dark variants; all three are available from Settings \u8594? App Icons and Configure, and Modern remains the default\par\li0\fi0
-\li360\fi-180\bullet\tab Searchable shortcuts with case-insensitive, modifier-order-independent matching\par\li0\fi0
-\li360\fi-180\bullet\tab Safe create, duplicate, rename, move, import, and removal operations\par\li0\fi0
-\li360\fi-180\bullet\tab Dirty Duplicate and External Editor choices distinguish the current unsaved document from the last saved disk version, with remembered policies under Settings\par\li0\fi0
-\li360\fi-180\bullet\tab F2 renames either the active RTF file or the selected Workspace subfolder\par\li0\fi0
-\li360\fi-180\bullet\tab Atomic RTF saving, external-change detection, and bounded file loading\par\li0\fi0
-\li360\fi-180\bullet\tab Save, Save As, Save and New, Save and Dashboard, and Save and Exit\par\li0\fi0
-\li360\fi-180\bullet\tab Standards-based RTF lists plus curated LibreOffice interoperability coverage\par\li0\fi0
-\par
-\fs27\b Run from source\b0\fs22\par
-\par
-\par
-\f1\fs19 python3 -m venv .venv\par\f0\fs22
-\f1\fs19 source .venv/bin/activate\par\f0\fs22
-\f1\fs19 python -m pip install -r riqatony_desk/requirements.txt\par\f0\fs22
-\f1\fs19 python main.py\par\f0\fs22
-\par
-\par
-Useful launch forms:\par
-\par
-\par
-\f1\fs19 python main.py --version\par\f0\fs22
-\f1\fs19 python main.py --setup\par\f0\fs22
-\f1\fs19 python main.py document.rtf\par\f0\fs22
-\f1\fs19 python main.py --open-file document.rtf\par\f0\fs22
-\par
-\par
-Starting without a file opens the Dashboard and creates no document. New RTF\par
-File asks the editor layer to create a complete, valid RTF document; RiqatonyDesk\par
-never uses an empty placeholder file.\par
-\par
-\fs27\b Workspaces and OS file opening\b0\fs22\par
-\par
-Only the active workspace is scanned. An RTF opened by the operating system\par
-inside that workspace uses its normal workspace entry. An RTF outside the\par
-workspace opens as a transient external session: it is not copied, imported,\par
-or added to workspace navigation or dashboards.\par
-\par
-External RTF drops use explicit destinations. Drop onto the Dashboard button, Main Dashboard, or empty sidebar tree to import to the Workspace root; drop onto a sidebar folder to import to that folder; drop onto a sidebar file to import to that file's containing folder; and drop onto a Folder Dashboard to import to that folder. Dropping a supported RTF onto the editor opens it through RiqatonyDesk' external-file lifecycle instead of importing it. Unrelated application chrome rejects drops. Internal managed-document drag-to-move uses the same sidebar destination rules: folder row to that folder, file row to that file's containing folder, and empty tree or Dashboard button to Workspace root.\par
-\par
-Ctrl+O opens workspace management. RiqatonyDesk has no separate Open RTF\par
-Document command; desktop file associations and workspace navigation cover\par
-that workflow.\par
-\par
-\fs27\b AppImage\b0\fs22\par
-\par
-\par
-\f1\fs19 ./riqatony_desk/packaging/fedora/install-build-deps.sh\par\f0\fs22
-\f1\fs19 ./riqatony_desk/packaging/fedora/build-appimage.sh\par\f0\fs22
-\f1\fs19 chmod +x riqatony_desk/dist/RiqatonyDesk-1.0.0-x11.2-x86_64.AppImage\par\f0\fs22
-\f1\fs19 ./riqatony_desk/dist/RiqatonyDesk-1.0.0-x11.2-x86_64.AppImage\par\f0\fs22
-\par
-\par
-The desktop launcher accepts one RTF path through %f. Files outside the active workspace open as transient external sessions; AppImage mode keeps configuration and documents outside the read-only bundle.\par
-\par
-\fs27\b Configuration and diagnostics\b0\fs22\par
-\par
-Configuration uses the independent per-user RiqatonyDesk directory\par
-~/.config/brunonlinespace/riqatonydesk, without reading old Rico Plus\par
-preferences. Optional shutdown timing is enabled with:\par
-\par
-\par
-\f1\fs19 RIQATONYDESK_PROFILE_SHUTDOWN=1 python main.py\par\f0\fs22
-\par
-\par
-\fs27\b Validation\b0\fs22\par
-\par
-\par
-\f1\fs19 python -m riqatony_desk.tools.release_check\par\f0\fs22
-\par
-\par
-See QA.md, BUILDING.md, and RELEASE_CHECKLIST.md for the complete gates.\par
-\par
-\fs27\b Documentation command\b0\fs22\par
-\par
-Help \u8594? Documentation opens the bundled Documentation.rtf as a transient external RiqatonyDesk document in its own window. The source-tree Markdown files in docs/ remain developer/release documentation and are not the user-facing Help document.\par
-\par
-\fs27\b License and links\b0\fs22\par
-\par
-RiqatonyDesk is GPL-3.0-or-later. See LICENSE.\par
-\par
-\li360\fi-180\bullet\tab Repository: https://github.com/brunonlinespace/riqatonydesk\par\li0\fi0
-\li360\fi-180\bullet\tab Issues: https://github.com/brunonlinespace/riqatonydesk/issues\par\li0\fi0
+\pard\qc\sa220\b\fs40 RiqatonyDesk\b0\fs23\par
+\pard\qc\sa260\fs21 User documentation \u8226? Version 1.0.4 \u8226? Friendly. Fast. Focused.\fs23\par
+\pard\ql\sa125\fs23 RiqatonyDesk is a workspace-scale Rich Text Format editor. It manages ordinary .rtf documents in your existing folders. Workspaces and dashboards are navigation conveniences; no proprietary project format or database is required.\par
+\pard\ql\sa125\fs23 This guide describes RiqatonyDesk and its managed-workspace behaviour. It is specific to the current Desk application and its source release.\par
+\pard\sa130\sb210\b\fs29 1. Getting started\b0\fs23\par
+\pard\sa100\sb120\b\fs24 Run the source application\b0\fs23\par
+\pard\ql\sa125\fs23 From the extracted source root, create a Python virtual environment, install the application requirements and launch the program:\par
+\pard\li300\sa60\f1\fs19 python3 -m venv .venv\f0\fs23\par
+\pard\li300\sa60\f1\fs19 source .venv/bin/activate\f0\fs23\par
+\pard\li300\sa60\f1\fs19 python -m pip install -r riqatony_desk/requirements.txt\f0\fs23\par
+\pard\li300\sa60\f1\fs19 python main.py\f0\fs23\par
+\pard\ql\sa125\fs23 You can also use:\par
+\pard\li300\sa60\f1\fs19 python main.py --version\f0\fs23\par
+\pard\li300\sa60\f1\fs19 python main.py --setup\f0\fs23\par
+\pard\li300\sa60\f1\fs19 python main.py document.rtf\f0\fs23\par
+\pard\li300\sa60\f1\fs19 python main.py --open-file document.rtf\f0\fs23\par
+\pard\ql\sa125\fs23 Without an explicit file, RiqatonyDesk opens according to your selected launch preference. Initial setup assists with choosing a workspace.\par
+\pard\sa130\sb210\b\fs29 2. Workspaces and navigation\b0\fs23\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Open / Manage Workspaces registers, relabels, relinks or forgets a workspace; forgetting a registration does not delete the folder or documents.\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Only the currently active workspace is scanned and watched. Switch workspaces through the existing workspace selector.\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  The My Workspace sidebar displays the real folder and RTF-file hierarchy, with folder navigation, Dashboard access and Refresh Workspace.\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Workspace and folder Dashboards offer List and Grid views. Open documents or folders from their normal navigation controls.\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Use F2 to rename the active file or the selected folder according to the current context.\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Use F9 to show or hide the sidebar. Shift+F9 switches its left/right placement. The saved visibility and usable width persist across restarts.\par
+\pard\sa100\sb120\b\fs24 External files versus imports\b0\fs23\par
+\pard\ql\sa125\fs23 Import File into Workspace copies an outside RTF file into the active workspace. Open External File opens an external RTF as a transient session without adding it to the registered workspace. Keep these workflows distinct.\par
+\pard\ql\sa125\fs23 Mouse drops onto workspace targets follow the existing managed import/move rules. Do not assume dropping an outside file onto a workspace makes it an open editor session.\par
+\pard\sa130\sb210\b\fs29 3. Ribbon and application menu\b0\fs23\par
+\pard\ql\sa125\fs23 RiqatonyDesk uses one full-width Ribbon above the content area. Its pages are File, Home, Insert, Configure and Help. The native AppMenu is organised as File, Edit, Format, Insert, View, Settings and Help.\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  File: new files, saving, printing/export, sessions and workspace/external-file commands.\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Home: clipboard, character styling, paragraphs, alignment and editing.\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Insert: links, images, tables, horizontal rules, symbols, and date/time insertion.\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Configure: views, application/editor appearance, icon families, Dashboard and tab preferences.\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Help: bundled Documentation, Quick Tour, keyboard shortcuts, project/issue links and About.\par
+\pard\ql\sa125\fs23 The Ribbon is the editing command surface of RiqatonyDesk.\par
+\pard\sa130\sb210\b\fs29 4. Editing RTF documents\b0\fs23\par
+\pard\ql\sa125\fs23 Documents are standard .rtf files. The editor supports font family and size, bold, italic, underline, strikethrough, superscript/subscript, text colours, highlighting, paragraph formatting, alignment, lists, links, images, tables, horizontal rules, symbols and inserted dates/times.\par
+\pard\ql\sa125\fs23 New File creates a complete valid RTF file using the configured New Document Defaults. Print and PDF export operate on the current document.\par
+\pard\ql\sa125\fs23 Find and Replace uses the bottom panel; the shortcut inventory is available under Help \u8594? Keyboard Shortcuts.\par
+\pard\sa130\sb210\b\fs29 5. Documents, tabs and safety\b0\fs23\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Tabs Enabled allows several documents to remain open. Tabs Disabled restricts the application to one active document and resolves at-risk changes before switching.\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Dirty documents are protected during closing and session changes. Save, Save As, Save and New, Save and Dashboard and Save and Exit are separate actions.\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Ordinary saves use guarded replacement. If an open file changed elsewhere, choose an appropriate conflict resolution rather than silently replacing external edits.\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  An externally deleted or renamed-away backing file can remain open in a protected state. Saving a safe version and explicit recreation are separate choices.\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Locked Mode (F12) prevents document changes but allows navigation, searching, selection and copying.\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Focused Mode (F10) temporarily hides surrounding chrome without overwriting the saved normal sidebar preference.\par
+\pard\sa130\sb210\b\fs29 6. Appearance and configuration\b0\fs23\par
+\pard\ql\sa125\fs23 Application theme choices are System, Dark and Light. Dark Editor controls the editor canvas separately. In System mode, light/dark icon variants follow the effective host appearance; the selected icon family remains unchanged.\par
+\pard\ql\sa125\fs23 Four command-icon families are available: Riqa Icons Harmony, Humility, Heritage and Halcyon. Each provides light and dark variants. Icon families do not alter document content.\par
+\pard\ql\sa125\fs23 RiqatonyDesk keeps its user configuration separately from document workspaces. Documents remain standard .rtf files in their original locations.\par
+\pard\sa130\sb210\b\fs29 7. Useful shortcuts\b0\fs23\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Ctrl+N \u8212? New File\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Ctrl+O \u8212? Open / Manage Workspaces\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Ctrl+Alt+Shift+I \u8212? Import File into Workspace\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Ctrl+Alt+Shift+O \u8212? Open External File\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Ctrl+S \u8212? Save\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Ctrl+Shift+S \u8212? Save and New\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Ctrl+W \u8212? Close Tab / Dashboard\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Ctrl+Shift+W \u8212? Save and Dashboard\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Ctrl+Shift+Q \u8212? Save and Exit\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  F2 \u8212? Rename File or Folder\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  F4 \u8212? Properties\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  F9 \u8212? Show / Hide Sidebar\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Shift+F9 \u8212? Switch sidebar side\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  F10 \u8212? Focused Mode\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  F11 \u8212? Full Screen\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  F12 \u8212? Locked Mode\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Ctrl+F \u8212? Find\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Ctrl+H \u8212? Find and Replace\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Ctrl+Alt+Shift+D \u8212? Dashboard List / Grid\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Ctrl+Alt+Shift+E \u8212? Dark Editor\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Ctrl+Shift+/ \u8212? Keyboard Shortcuts\par
+\pard\ql\sa125\fs23 For the complete context-sensitive shortcut list, use Help \u8594? Keyboard Shortcuts in the running application.\par
+\pard\sa130\sb210\b\fs29 8. Documentation and help\b0\fs23\par
+\pard\ql\sa125\fs23 Help \u8594? Documentation opens this bundled RTF in a separate RiqatonyDesk window as a transient document. Developer notes and historical release records are stored in the source docs/ directory; they are not substitutes for this user guide.\par
+\pard\sa130\sb210\b\fs29 9. License and links\b0\fs23\par
+\pard\ql\sa125\fs23 RiqatonyDesk is licensed under the GNU General Public License v3 or later. The full text is included in riqatony_desk/LICENSE.\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  RiqatonyDesk: https://github.com/pythoine/riqatonydesk\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  RiqatonyDesk Issues: https://github.com/pythoine/riqatonydesk/issues\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Suite Pythoine: https://github.com/pythoine/suite\par
+\pard\ql\li360\fi-180\sa105\fs23 \u8226?  Publisher: https://github.com/brunonlinespace/\par
+\pard\ql\sa125\fs23 Copyright \u169? 2026 Bruno Machado (brunonlinespace).\par
 }

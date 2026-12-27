@@ -8,8 +8,7 @@ import sys
 from riqatony_desk import APP_NAME, APP_VERSION
 
 
-# Packaging tools may probe an extracted portable tree before any build
-# environment exists. Keep this path dependency-free and exact.
+# The version query stays dependency-free without importing PyQt6.
 if "--version" in sys.argv:
     print(f"{APP_NAME} {APP_VERSION}")
     raise SystemExit(0)

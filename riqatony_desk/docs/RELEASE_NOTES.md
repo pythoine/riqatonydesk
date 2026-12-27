@@ -1,3 +1,44 @@
+# RiqatonyDesk 1.0.7 — Accent and local AppMenu functional parity (2026-12-25)
+
+- Match the Pad's application Accent/Highlight roles in explicit Light and Dark themes; detect and restore either role if overridden by the host.
+- Hide the local AppMenu in the Desk's existing Ribbon/Modern shell, retain the native-menu request and existing live menu actions/shortcuts, and keep the menu hidden on cancelled shutdown.
+- System theme, editor/preview, toolbar construction, configuration paths, loading lifecycle and all unrelated functionality are unchanged.
+
+# RiqatonyDesk 1.0.6 — Loading lifecycle corrective (2026-12-16)
+
+- Avoid redundant `show()` calls on an already-started workspace loading indicator, matching the narrow corrective applied after the MaqaronyDesk Breeze startup coredump.
+- RiqatonyDesk configuration paths are unchanged.
+- No changes to scanning, workspace semantics, editor/RTF behaviour, themes, Ribbon, toolbars, document handling, geometry, assets, or commands.
+
+# RiqatonyDesk 1.0.5 — About-dialog wording and visibility (2026-12-10)
+
+This narrow About-dialog corrective changes the `Ricopad` reference in the description to `RiqatonyPad` and enlarges the window to 760 × 500 pixels. Author, publisher link, licence text and all other About content are unchanged. The frozen RTF engine, editor, workspace, theme, sidebar, assets and retired packaging status are preserved. Native GUI presentation is not verified here.
+
+---
+
+# RiqatonyDesk 1.0.4 — Approved identity, documentation, logo and packaging cleanup (2026-12-10)
+
+The About author credit now reads **Bruno Machado (brunonlinespace)** with only `brunonlinespace` linking to the publisher profile; the separate profile line was removed and the GPL statement preserved. RiqatonyDesk project and issue links now point to the `pythoine` GitHub organisation; the Publisher stays `brunonlinespace`. The root README uses the four approved Links entries. The user-facing `Documentation.rtf` was rewritten for the actual RiqatonyDesk managed-workspace application rather than the old experimental edition. Eleven application-logo files were replaced with the approved RiqatonyDesk drop-ins; command/Ribbon icons were not touched. The obsolete `packaging` directory and current builder references were retired. No editor, RTF codec/support, theme guard, sidebar persistence, workspace, or other functional changes were authorised.
+
+Static release checks and source-preservation evidence are recorded separately; native GUI acceptance is not implied.
+
+---
+
+# RiqatonyDesk 1.0.3 — R-04 Halcyon Icon-Family Propagation (2026-12-09)
+
+Embedded editor pages now accept the existing `aero` (Riqa Icons Halcyon) family both when selected in an open Desk window and when restored from managed preferences. The existing embedded icon-family feedback label now includes Halcyon. No changes to icon artwork, theme guard, sidebar persistence, RTF codec, editor layout or other user-facing functionality. Current source QA includes a targeted integration and predecessor-preservation check; native Qt acceptance remains outstanding.
+
+
+# RiqatonyDesk 1.0.2 — R-03 Sidebar Visibility Persistence (2026-12-09)
+
+The existing F9 / Show Sidebar setting is now durable across launches. The boolean setting defaults to true for legacy/fresh configurations, rejects nonboolean values, and remains independent of transient Focused Mode (F10) hiding. A positive logical sidebar width is saved/restored regardless of QSplitter's zero-size hidden child and whether the sidebar is docked left or right. All earlier theme/RTF/icon/Ribbon behavior remains unchanged. Static regression and preservation gates are included; native Qt GUI acceptance must be performed separately.
+
+
+# RiqatonyDesk 1.0.1 — Live theme / icon-variant resilience (2026-12-09)
+
+RiqatonyDesk 1.0.1 adds the Pad 2.1.2-inspired Qt appearance guard to its Desk shell. System follows current host colour-scheme changes; Windows resolves AppsUseLightTheme and Linux stays Qt-native. Explicit Light/Dark choices remain stable, while the selected icon family stays unchanged and its light/dark variant is re-evaluated. The correction does not alter RTF data, editor-canvas preferences, sidebar visibility/persistence or toolbar geometry. Static QA passes; Fedora/KDE and Windows live transition acceptance remains unverified.
+
+---
 # RiqatonyDesk 1.0.0 — Final source edition (2026-11-01)
 
 The existing `1.0.0-x19.9` source is promoted directly to final `1.0.0`. The only changes are application/packaging version metadata, release-specific verification assertions and documentation of the version promotion. The previously approved Find/Replace behavior and AppImage desktop-entry validator are retained exactly, as are all earlier RTF, file-safety, workspace, theme, and icon implementations.

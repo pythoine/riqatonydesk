@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/brunonlinespace/riqatonydesk">
+  <a href="https://github.com/pythoine/riqatonydesk">
     <img
       src="riqatony_desk/assets/icons/riqatonydesk-about.png"
       alt="RiqatonyDesk"
@@ -14,9 +14,9 @@
 
 RiqatonyDesk is a workspace-scale Rich Text Format editor built around RiqatonyPad's standards-based RTF engine and Ribbon interface. It adds managed workspaces, folder navigation, dashboards, persistent application settings, and the shared Desk-family document lifecycle while continuing to read and write ordinary `.rtf` files.
 
-Current release: **1.0.0**
+Current release: **1.0.7**
 
-Repository: <https://github.com/brunonlinespace/riqatonydesk>
+Repository: <https://github.com/pythoine/riqatonydesk>
 
 ## What RiqatonyDesk is
 
@@ -216,26 +216,6 @@ python main.py --open-file document.rtf
 
 Starting RiqatonyDesk without an explicit file opens according to the configured launch behavior for the active workspace.
 
-## Building the AppImage
-
-Fedora build helpers are included in the source tree:
-
-```bash
-./riqatony_desk/packaging/fedora/install-build-deps.sh
-./riqatony_desk/packaging/fedora/build-appimage.sh
-```
-
-Expected outputs include:
-
-```text
-riqatony_desk/dist/RiqatonyDesk-1.0.0-x86_64.AppImage
-riqatony_desk/dist/RiqatonyDesk-1.0.0-x86_64.AppImage.sha256
-riqatony_desk/dist/RiqatonyDesk-1.0.0-x86_64.build-info.txt
-riqatony_desk/dist/RiqatonyDesk-1.0.0-x86_64.build-python-lock.txt
-```
-
-Run the AppImage builder as the normal desktop user. The dependency helper may invoke `sudo dnf`; the builder itself should not normally be run with `sudo`.
-
 ## Validation
 
 Run the authoritative source-release gate with:
@@ -262,8 +242,9 @@ See `riqatony_desk/LICENSE` for the complete license text.
 
 ## Links
 
-- RiqatonyDesk: <https://github.com/brunonlinespace/riqatonydesk>
-- Issues: <https://github.com/brunonlinespace/riqatonydesk/issues>
-- GitHub profile: <https://github.com/brunonlinespace/>
+- RiqatonyDesk: <https://github.com/pythoine/riqatonydesk>
+- RiqatonyDesk Issues: <https://github.com/pythoine/riqatonydesk/issues>
+- Suite Pythoine: <https://github.com/pythoine/suite>
+- Publisher: <https://github.com/brunonlinespace/>
 
 Copyright © 2026 Bruno Machado.

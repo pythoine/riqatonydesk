@@ -46,6 +46,7 @@ class ConfigService:
         "window_maximized": False,
         "splitter_sizes": [260, 1090],
         "sidebar_position": "left",
+        "show_sidebar": True,
         "collapsed_folders": [],
         "last_opened_file": None,
         "last_opened_folder": None,
@@ -87,6 +88,9 @@ class ConfigService:
                 # state no longer has any runtime meaning.
                 if "editor_canvas_follows_app_theme" in self._data:
                     self._data.pop("editor_canvas_follows_app_theme", None)
+                    migrated = True
+                if not isinstance(self._data.get("show_sidebar"), bool):
+                    self._data["show_sidebar"] = True
                     migrated = True
                 if not isinstance(self._data.get("editor_canvas_light"), bool):
                     self._data["editor_canvas_light"] = True

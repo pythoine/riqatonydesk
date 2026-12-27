@@ -73,7 +73,8 @@ class LoadingIndicator(QFrame):
         self.detail_label.setVisible(bool(detail))
         self._frame_index = 0
         self.spinner_label.setText(self._FRAMES[0])
-        self.show()
+        if self.isHidden():
+            self.show()
         self._timer.start()
 
     def stop(self) -> None:

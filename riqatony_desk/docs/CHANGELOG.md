@@ -1,3 +1,53 @@
+# RiqatonyDesk 1.0.7 — Accent and local AppMenu functional parity (2026-12-25)
+
+- Match the Pad's application Accent/Highlight roles in explicit Light and Dark themes; detect and restore either role if overridden by the host.
+- Hide the local AppMenu in the Desk's existing Ribbon/Modern shell, retain the native-menu request and existing live menu actions/shortcuts, and keep the menu hidden on cancelled shutdown.
+- System theme, editor/preview, toolbar construction, configuration paths, loading lifecycle and all unrelated functionality are unchanged.
+
+# RiqatonyDesk 1.0.6 — Loading lifecycle corrective (2026-12-16)
+
+- Avoid redundant `show()` calls on an already-started workspace loading indicator, matching the narrow corrective applied after the MaqaronyDesk Breeze startup coredump.
+- RiqatonyDesk configuration paths are unchanged.
+- No changes to scanning, workspace semantics, editor/RTF behaviour, themes, Ribbon, toolbars, document handling, geometry, assets, or commands.
+
+## RiqatonyDesk 1.0.5 — About-dialog wording and visibility (2026-12-10)
+
+- Replace `Ricopad` with `RiqatonyPad` in the About-dialog description only.
+- Enlarge the About dialog to 760 × 500 px so its information, including the unchanged GPL licence statement, has more room.
+- No other user-facing code, document, editor, RTF, asset or packaging changes.
+
+## 1.0.4 — Approved identity, documentation, logo and packaging cleanup (2026-12-10)
+
+- About credit/link placement and current display version; GPL licence wording preserved.
+- Repository and issues under `github.com/pythoine`; four-link public README, publisher unchanged.
+- Correct Desk-specific bundled RTF documentation and current developer instructions.
+- Apply 11 approved RiqatonyDesk logo-only replacements; remove legacy packaging/build tree and current build instructions.
+- Preserve RTF codec, rich-text support, editor behaviour, workspace and appearance systems unchanged.
+
+## RiqatonyDesk 1.0.3 — Halcyon propagation (2026-12-09)
+
+- R-04 only: embedded `EditorPage` family selection and managed-preference restoration now accept `aero` as a fourth icon family.
+- Complete `set_appimage_icon_set()` family feedback with `aero` → `Halcyon`.
+- Preserve prior theme-guard and sidebar-persistence work; no icon asset, frozen codec, RTF support, Ribbon or toolbar changes.
+- Current static QA and source integrity gate introduced; native Qt runtime acceptance not performed.
+
+## RiqatonyDesk 1.0.2 — Sidebar visibility persistence (2026-12-09)
+
+- R-03 only. Persist the normal-mode Show Sidebar/F9 choice as a strict boolean, defaulting to visible in missing or invalid configurations.
+- Restore the normal-mode visibility and checkmark at startup, independently of the temporary F10 Focused Mode. F9 is disabled during Focused Mode and does not alter the preference.
+- Preserve a positive logical sidebar width across hiding, relaunch, left/right repositioning and Focused Mode shutdown; never store a hidden QSplitter child’s zero width.
+- Unchanged: 1.0.1 appearance guard, RTF codec and support, editor, icons, Ribbon and all R-04 functionality. Native Qt restart/layout acceptance remains outstanding.
+
+## RiqatonyDesk 1.0.1 — Live appearance and icon-variant resilience (2026-12-09)
+
+- Restore live System/Dark/Light theme resilience with a Desk-owned, coalesced Qt guard and safe shutdown.
+- Resolve Windows System appearance from AppsUseLightTheme; retain native Qt System on Linux.
+- Refresh shell/Ribbon, Dashboard/folder views, and embedded editor icon variants without changing icon family or editor content.
+- Exclude the frozen codec, sidebar persistence and Halcyon preference propagation (reserved for later releases).
+- Native PyQt6 OS-transition testing remains an outstanding release-acceptance condition.
+
+---
+
 ## RiqatonyDesk 1.0.0 — Final source promotion (2026-11-01)
 
 - Promote the unchanged `1.0.0-x19.9` source baseline to the final `1.0.0` version.
